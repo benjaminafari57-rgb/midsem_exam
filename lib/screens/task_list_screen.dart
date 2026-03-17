@@ -20,21 +20,24 @@ class _TaskListScreenState extends State<TaskListScreen> {
   @override
   void initState() {
     super.initState();
+    // Load existing tasks from local storage on app startup
     _loadTasks();
   }
 
   // Part C (c): Load tasks from SharedPreferences
+  // This method checks if there's any saved data. If not, it loads default tasks.
   Future<void> _loadTasks() async {
     final prefs = await SharedPreferences.getInstance();
     final String? tasksJson = prefs.getString('tasks');
     
     if (tasksJson != null) {
+      // Decode the JSON string back into a list of Task objects
       final List<dynamic> decoded = jsonDecode(tasksJson);
       setState(() {
         _tasks = decoded.map((item) => Task.fromJson(item)).toList();
       });
     } else {
-      // Part B (b): Hardcoded list if no data exists
+      // Part B (b): Create a hardcoded list for the first run or if data is missing
       setState(() {
         _tasks = [
           Task(
@@ -54,13 +57,15 @@ class _TaskListScreenState extends State<TaskListScreen> {
           ),
         ];
       });
-      _saveTasks(); // Initial save
+      // Save the initial list to persist it immediately
+      _saveTasks();
     }
   }
 
-  // Part C (c): Save tasks to SharedPreferences
+  // Part C (c): Save the current task list to SharedPreferences as a JSON string
   Future<void> _saveTasks() async {
     final prefs = await SharedPreferences.getInstance();
+    // Convert the list of tasks to a JSON string for storage
     final String encoded = jsonEncode(_tasks.map((t) => t.toJson()).toList());
     await prefs.setString('tasks', encoded);
   }
