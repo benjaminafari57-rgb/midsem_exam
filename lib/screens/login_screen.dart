@@ -14,7 +14,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _handleSignIn() {
     // Part D (b): Just print credentials to console
+    // ignore: avoid_print
     print("Email: ${_emailController.text}");
+    // ignore: avoid_print
     print("Password: ${_passwordController.text}");
     
     ScaffoldMessenger.of(context).showSnackBar(
