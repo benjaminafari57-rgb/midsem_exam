@@ -1,3 +1,4 @@
+// Part A (b): Student model class containing student details
 class Student {
   final String name;
   final String studentId;

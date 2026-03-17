@@ -13,12 +13,14 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
 
   void _handleSignIn() {
-    // Part D (b): Just print credentials to console
+    // Part D (b): For the exam, we only print the entered credentials to the console.
+    // In a real app, this is where Firebase Auth would be implemented.
     // ignore: avoid_print
     print("Email: ${_emailController.text}");
     // ignore: avoid_print
     print("Password: ${_passwordController.text}");
     
+    // Provide feedback to the user that the action was performed
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Sign In attempt printed to console')),
     );

@@ -1,3 +1,4 @@
+// Part A (c): Task model class with serialization support for local storage
 class Task {
   final String title;
   final String courseCode;

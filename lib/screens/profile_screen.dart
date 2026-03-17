@@ -7,11 +7,11 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Create a mock student instance as per instructions
+    // Part B (a): Create a mock student instance as per instructions
     final student = Student(
-      name: "Cage Developer",
-      studentId: "10987654",
-      programme: "BSc. Information Technology",
+      name: "Afari Benjamin",
+      studentId: "224CS02001290",
+      programme: "BSc. Computer Science",
       level: 300,
     );
 
@@ -45,6 +45,7 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
+            // Profile Information section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Card(
@@ -65,6 +66,7 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 32),
+            // Navigation and Actions section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Row(
@@ -72,7 +74,7 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () {
-                        // Part B (a): Edit Profile button (no functionality needed)
+                        // Part B (a): Edit Profile button (requirement: implement button but not functionality)
                       },
                       icon: const Icon(Icons.edit),
                       label: const Text('Edit Profile'),
@@ -101,6 +103,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // Helper widget to build the profile info rows
   Widget _buildInfoRow(BuildContext context, IconData icon, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
